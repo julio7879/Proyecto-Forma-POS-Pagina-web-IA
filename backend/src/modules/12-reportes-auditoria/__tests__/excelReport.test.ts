@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { ExcelReportService } from '../excelReport.service.js';
 
-describe('Módulo 12: Generador de Reportes Ejecutivos Excel (.xlsx)', () => {
+const runDbTests = process.env.RUN_DB_TESTS === '1';
+
+describe.skipIf(!runDbTests)('Módulo 12: Generador de Reportes Ejecutivos Excel (.xlsx) (RUN_DB_TESTS=1)', () => {
   it('generarReporteVentas genera un Buffer binario de Excel válido', async () => {
     const buffer = await ExcelReportService.generarReporteVentas();
     expect(buffer).toBeInstanceOf(Buffer);

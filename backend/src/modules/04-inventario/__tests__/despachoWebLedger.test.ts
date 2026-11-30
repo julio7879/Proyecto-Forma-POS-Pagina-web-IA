@@ -33,7 +33,7 @@ const params = {
   varianteId: 10,
   cantidadConSigno: -5,
   afectaSaldo: 'FISICO' as const,
-  documentoTipo: 'PEDIDO_WEB',
+  documentoTipo: 'PEDIDO_WEB' as const,
   documentoId: 1,
   usuarioId: 1,
   motivo: 'Despacho de prueba',

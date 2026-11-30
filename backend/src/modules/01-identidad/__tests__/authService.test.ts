@@ -93,6 +93,7 @@ describe('Módulo 01: AuthService - Autenticación Híbrida y Bloqueo (RF-USU-01
       } as any);
 
       const updateSpy = vi.spyOn(prisma.usuario, 'update').mockResolvedValue({} as any);
+      vi.spyOn(prisma.sesionCaja, 'findFirst').mockResolvedValue(null);
 
       const respuesta = await AuthService.login({
         correo: 'carlos@forma.com',

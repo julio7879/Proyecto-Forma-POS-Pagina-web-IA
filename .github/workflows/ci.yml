@@ -14,8 +14,11 @@ on:
 
 jobs:
   backend-audit:
-    name: ⚙️ Backend (TypeCheck & Pruebas Vitest)
+    name: ⚙️ Backend (TypeCheck, Build & Pruebas Vitest)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
 
     steps:
       - name: Descargar Código
@@ -26,27 +29,35 @@ jobs:
         with:
           node-version: 22.x
           cache: 'npm'
-          cache-dependency-path: backend/package.json
+          cache-dependency-path: backend/package-lock.json
 
       - name: Instalar Dependencias Backend
-        run: npm ci --prefix backend
+        run: npm ci
 
       - name: Generar Prisma Client
-        run: npx --prefix backend prisma generate
+        run: npx prisma generate
 
       - name: Verificación Estricta de Tipos TypeScript (tsc --noEmit)
-        run: npm run typecheck --prefix backend
+        run: npm run typecheck
+
+      - name: Compilación de Producción Backend (tsc)
+        run: npm run build
 
       - name: Ejecutar Batería de Pruebas Automatizadas (Vitest)
-        run: npm test --prefix backend
+        run: npm test
         env:
           NODE_ENV: test
           PORT: 3001
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/forma_test
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/forma_test
           JWT_SECRET: ci_secret_super_seguro_para_pruebas_2026_dian_pos
 
   frontend-audit:
     name: 🎨 Frontend (TypeCheck, Vitest & Build Producción)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
 
     steps:
       - name: Descargar Código
@@ -57,16 +68,16 @@ jobs:
         with:
           node-version: 22.x
           cache: 'npm'
-          cache-dependency-path: frontend/package.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Instalar Dependencias Frontend
-        run: npm ci --prefix frontend
+        run: npm ci
 
       - name: Verificación de Tipos TypeScript
-        run: npx --prefix frontend tsc --noEmit
+        run: npx tsc --noEmit
 
       - name: Ejecutar Pruebas de Componentes y Páginas (Vitest)
-        run: npm test --prefix frontend
+        run: npm test
 
       - name: Compilación del Bundle de Producción (Vite Build)
-        run: npm run build --prefix frontend
+        run: npm run build

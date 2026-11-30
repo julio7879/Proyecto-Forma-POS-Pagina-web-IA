@@ -99,6 +99,7 @@ describe('Módulo 01: Endpoints HTTP de Autenticación (/api/auth)', () => {
         permPedidosWeb: false,
         permVerVentasPunto: true,
       } as any);
+      vi.spyOn(prisma.sesionCaja, 'findFirst').mockResolvedValue(null);
 
       const res = await request(app)
         .post('/api/auth/login')
